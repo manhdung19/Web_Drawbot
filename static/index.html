@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch Capture</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Sketch Capture</h1>
+        <p class="subtitle">Align your face/object in the 300x300 square to create a robot-ready sketch.</p>
+
+        <div class="app-grid">
+            <div class="camera-section">
+                <div class="camera-wrapper">
+                    <video id="video" autoplay playsinline></video>
+                    <img id="upload-preview" class="hidden">
+                    <div id="capture-region" class="region-box"></div>
+                </div>
+                <div class="controls">
+                    <button id="capture-btn" class="primary-btn">Capture & Process</button>
+                    <button id="confirm-btn" class="primary-btn hidden">Process Selection</button>
+                    <button id="upload-trigger-btn" class="secondary-btn">Upload Image</button>
+                    <button id="cancel-upload-btn" class="secondary-btn hidden">Cancel</button>
+                    <input type="file" id="file-input" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <div class="result-section">
+                <div id="preview-container" class="preview-box">
+                    <div id="loader" class="loader hidden"></div>
+                    <div id="placeholder-text">Result will appear here</div>
+                    <div id="svg-result"></div>
+                </div>
+                <div id="status-text" class="status"></div>
+                <div class="controls">
+                    <button id="download-btn" class="secondary-btn hidden">Download SVG</button>
+                    <button id="retry-btn" class="secondary-btn hidden">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <canvas id="canvas" width="300" height="300" style="display:none;"></canvas>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
